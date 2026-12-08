@@ -3,156 +3,167 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teacher's Studio</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6fa;
-  color: #263247;
-}
-header {
-  background: #263b60;
-  color: white;
-  padding: 25px 20px;
-}
-header h1 { margin: 0 0 7px; font-size: 25px; }
-header p { margin: 0; color: #dce5f3; font-size: 14px; }
-main { max-width: 900px; margin: auto; padding: 22px 16px; }
-h2 { font-size: 19px; margin: 8px 0 15px; }
-.intro { line-height: 1.5; color: #59677b; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 13px;
-}
-.card {
-  background: white;
-  padding: 19px;
-  border-radius: 12px;
-  border: 1px solid #e0e5ed;
-  cursor: pointer;
-  text-align: left;
-  color: inherit;
-  font-size: 15px;
-}
-.card:hover, .card.selected {
-  border: 2px solid #4169a8;
-  background: #f0f5ff;
-}
-.symbol { font-size: 27px; margin-bottom: 10px; }
-.card strong { display: block; margin-bottom: 7px; }
-.card small { color: #68768a; line-height: 1.4; }
-#details {
-  display: none;
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 20px;
-  border: 1px solid #dce3ed;
-}
-button.action {
-  background: #315b99;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 18px;
-  margin-top: 12px;
-  font-size: 15px;
-  cursor: pointer;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #778398;
-  font-size: 12px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#263247}
+header{background:#263b60;color:white;padding:24px 20px}
+header h1{margin:0 0 7px}
+header p{margin:0;color:#dce5f3}
+main{max-width:850px;margin:auto;padding:22px 16px}
+.card,.panel{background:white;border:1px solid #e0e5ed;border-radius:12px;padding:18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{cursor:pointer;text-align:left;color:inherit;font-size:15px}
+.card:hover{border-color:#4169a8;background:#f0f5ff}
+.card strong{display:block;margin:8px 0}
+.card small{color:#68768a}
+.symbol{font-size:26px}
+h2{font-size:19px}
+button.action{background:#315b99;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:15px}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select{width:100%;padding:11px;border:1px solid #cbd3df;border-radius:7px;font-size:15px;background:white}
+#profileArea{display:none}
+#profileSummary{line-height:1.7}
+footer{text-align:center;padding:22px;color:#778398;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>Teacher's Studio</h1>
-  <p>Your personal AI teaching assistant</p>
+<h1>Teacher's Studio</h1>
+<p>Your personal AI teaching assistant</p>
 </header>
-
 <main>
-  <h2>Welcome, Teacher!</h2>
-  <p class="intro">
-    What would you like to prepare today?
-    Choose an activity below to get started.
-  </p>
+<section id="home">
+<h2>Welcome, Teacher!</h2>
+<p>What would you like to prepare today?</p>
+<div class="grid">
+<button class="card"><span class="symbol">💬</span><strong>Discuss & Explore</strong><small>Explore topics and teaching ideas.</small></button>
+<button class="card"><span class="symbol">📊</span><strong>Interactive Classroom</strong><small>Visual explanations and simulations.</small></button>
+<button class="card"><span class="symbol">🎮</span><strong>Learning Games</strong><small>Flashcards, crosswords and puzzles.</small></button>
+<button class="card"><span class="symbol">📝</span><strong>Quick Online Practice</strong><small>Share practice links with students.</small></button>
+<button class="card"><span class="symbol">📚</span><strong>Notes & Study Material</strong><small>Notes, summaries and worksheets.</small></button>
+<button class="card"><span class="symbol">📋</span><strong>Examination Preparation</strong><small>Question papers and marking schemes.</small></button>
+<button class="card"><span class="symbol">🗂️</span><strong>My Teaching Library</strong><small>Your personal teaching resources.</small></button>
+</div>
+<div class="panel">
+<h2>Teacher Profile</h2>
+<p>Tell Teacher's Studio about your teaching work.</p>
+<button class="action" onclick="showProfile()">Set up my profile</button>
+</div>
+</section>
 
-  <h2>Explore Teacher's Studio</h2>
+<section id="profileArea">
+<div class="panel">
+<h2>Teacher Profile Setup</h2>
+<p>Enter your details and teaching preferences.</p>
+<form id="teacherForm">
+<label for="teacherName">Teacher's name</label>
+<input id="teacherName" placeholder="Enter your name" required>
 
-  <div class="grid">
-    <button class="card" onclick="choose(this,'Discuss & Explore','Discuss a chapter, clarify concepts and explore teaching ideas privately with your AI assistant.')">
-      <div class="symbol">💬</div>
-      <strong>Discuss & Explore</strong>
-      <small>Understand topics and prepare for teaching.</small>
-    </button>
+<label for="board">Education board</label>
+<select id="board" required>
+<option value="">Select board</option>
+<option>Kerala State Board / SCERT</option>
+<option>CBSE</option>
+<option>ICSE</option>
+<option>Other State Board</option>
+<option>Other</option>
+</select>
 
-    <button class="card" onclick="choose(this,'Interactive Classroom','Create visual explanations, diagrams, adjustable graphs and simulations for classroom teaching.')">
-      <div class="symbol">📊</div>
-      <strong>Interactive Classroom</strong>
-      <small>Bring concepts to life on the classroom screen.</small>
-    </button>
+<label for="classLevel">Class / Grade</label>
+<select id="classLevel" required>
+<option value="">Select class</option>
+<option>Class 6</option><option>Class 7</option>
+<option>Class 8</option><option>Class 9</option>
+<option>Class 10</option><option>Class 11</option>
+<option>Class 12</option><option>Multiple classes</option>
+</select>
 
-    <button class="card" onclick="choose(this,'Learning Games','Create flashcards, crosswords, jumbled words, matching games and quizzes.')">
-      <div class="symbol">🎮</div>
-      <strong>Learning Games</strong>
-      <small>Make learning enjoyable through practice.</small>
-    </button>
+<label for="subject">Subject</label>
+<input id="subject" placeholder="e.g. Chemistry, Economics" required>
 
-    <button class="card" onclick="choose(this,'Quick Online Practice','Create short quizzes and practice assessments. Students can open a link on their phones.')">
-      <div class="symbol">📝</div>
-      <strong>Quick Online Practice</strong>
-      <small>Share practice activities through WhatsApp.</small>
-    </button>
+<label for="language">Preferred teaching language</label>
+<select id="language">
+<option>English</option><option>Malayalam</option>
+<option>Hindi</option><option>Other</option>
+</select>
 
-    <button class="card" onclick="choose(this,'Notes & Study Material','Prepare chapter notes, summaries, explanations, worksheets and revision material.')">
-      <div class="symbol">📚</div>
-      <strong>Notes & Study Material</strong>
-      <small>Prepare classroom and home-study materials.</small>
-    </button>
+<label for="approach">Preferred teaching approach</label>
+<select id="approach">
+<option>Concept-based explanations</option>
+<option>Exam-oriented teaching</option>
+<option>Activity-based learning</option>
+<option>Simple explanations with examples</option>
+<option>Combination of approaches</option>
+</select>
 
-    <button class="card" onclick="choose(this,'Examination Preparation','Prepare monthly, quarterly, half-yearly and annual examination papers with answer keys.')">
-      <div class="symbol">📋</div>
-      <strong>Examination Preparation</strong>
-      <small>Build question papers and marking schemes.</small>
-    </button>
+<button class="action" type="submit" style="margin-top:20px">Save profile on this device</button>
+<button type="button" class="action" onclick="goHome()" style="background:#68768a">Back</button>
+</form>
+</div>
+</section>
 
-    <button class="card" onclick="choose(this,'My Teaching Library','Keep your own textbooks, notes, question banks and teaching resources organised.')">
-      <div class="symbol">🗂️</div>
-      <strong>My Teaching Library</strong>
-      <small>Your personal collection of teaching materials.</small>
-    </button>
-  </div>
-
-  <div id="details">
-    <h2 id="selectedTitle"></h2>
-    <p id="selectedDescription"></p>
-    <button class="action" onclick="alert('We will build this activity in the next development stage.')">
-      Continue
-    </button>
-  </div>
+<section id="savedArea" style="display:none">
+<div class="panel">
+<h2>Profile saved on this device</h2>
+<div id="profileSummary"></div>
+<p><small>This is an early demonstration. The profile is stored only in this browser, not yet in a secure online teacher account.</small></p>
+<button class="action" onclick="showProfile()">Edit profile</button>
+<button class="action" onclick="goHome()" style="background:#68768a">Home</button>
+</div>
+</section>
 </main>
-
-<footer>
-  Teacher's Studio · Your teaching, your materials, your style
-</footer>
+<footer>Teacher's Studio · Your teaching, your materials, your style</footer>
 
 <script>
-function choose(card, title, description) {
-  document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
-  card.classList.add('selected');
-  document.getElementById('selectedTitle').textContent = title;
-  document.getElementById('selectedDescription').textContent = description;
-  document.getElementById('details').style.display = 'block';
+function hideSections(){
+document.getElementById('home').style.display='none';
+document.getElementById('profileArea').style.display='none';
+document.getElementById('savedArea').style.display='none';
 }
+function showProfile(){
+hideSections();
+document.getElementById('profileArea').style.display='block';
+}
+function goHome(){
+hideSections();
+document.getElementById('home').style.display='block';
+}
+document.getElementById('teacherForm').addEventListener('submit',function(e){
+e.preventDefault();
+const data={
+name:teacherName.value,
+board:board.value,
+classLevel:classLevel.value,
+subject:subject.value,
+language:language.value,
+approach:approach.value
+};
+localStorage.setItem('teacherProfile',JSON.stringify(data));
+profileSummary.innerHTML=
+'<b>Name:</b> '+escapeText(data.name)+'<br>'+
+'<b>Board:</b> '+escapeText(data.board)+'<br>'+
+'<b>Class:</b> '+escapeText(data.classLevel)+'<br>'+
+'<b>Subject:</b> '+escapeText(data.subject)+'<br>'+
+'<b>Language:</b> '+escapeText(data.language)+'<br>'+
+'<b>Approach:</b> '+escapeText(data.approach);
+hideSections();
+savedArea.style.display='block';
+});
+function escapeText(value){
+const div=document.createElement('div');
+div.textContent=value;
+return div.innerHTML;
+}
+const teacherName=document.getElementById('teacherName');
+const board=document.getElementById('board');
+const classLevel=document.getElementById('classLevel');
+const subject=document.getElementById('subject');
+const language=document.getElementById('language');
+const approach=document.getElementById('approach');
+const profileSummary=document.getElementById('profileSummary');
+const savedArea=document.getElementById('savedArea');
 </script>
-
 </body>
 </html>
