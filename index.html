@@ -71,6 +71,7 @@ footer{text-align:center;padding:22px;color:#778398;font-size:12px}
 <option>Other</option>
 </select>
 
+
 <label for="classLevel">Class / Grade</label>
 <select id="classLevel" required>
 <option value="">Select class</option>
@@ -78,10 +79,37 @@ footer{text-align:center;padding:22px;color:#778398;font-size:12px}
 <option>Class 8</option><option>Class 9</option>
 <option>Class 10</option><option>Class 11</option>
 <option>Class 12</option><option>Multiple classes</option>
+<option value="Other">Other</option>
 </select>
+<input id="otherClass" placeholder="Enter class or grade" style="display:none;margin-top:8px">
+
+
 
 <label for="subject">Subject</label>
-<input id="subject" placeholder="e.g. Chemistry, Economics" required>
+<select id="subject" required>
+<option value="">Select subject</option>
+<option>Mathematics</option>
+<option>Physics</option>
+<option>Chemistry</option>
+<option>Biology</option>
+<option>Computer Science</option>
+<option>English</option>
+<option>Malayalam</option>
+<option>Hindi</option>
+<option>Social Science</option>
+<option>History</option>
+<option>Geography</option>
+<option>Economics</option>
+<option>Political Science</option>
+<option>Accountancy</option>
+<option>Business Studies</option>
+<option>Commerce</option>
+<option>Environmental Science</option>
+<option>General Science</option>
+<option value="Other">Add a new subject</option>
+</select>
+<input id="otherSubject" placeholder="Enter new subject" style="display:none;margin-top:8px">
+
 
 <label for="language">Preferred teaching language</label>
 <select id="language">
@@ -116,31 +144,70 @@ footer{text-align:center;padding:22px;color:#778398;font-size:12px}
 </main>
 <footer>Teacher's Studio · Your teaching, your materials, your style</footer>
 
+
 <script>
 function hideSections(){
 document.getElementById('home').style.display='none';
 document.getElementById('profileArea').style.display='none';
 document.getElementById('savedArea').style.display='none';
 }
+
 function showProfile(){
 hideSections();
 document.getElementById('profileArea').style.display='block';
 }
+
 function goHome(){
 hideSections();
 document.getElementById('home').style.display='block';
 }
+
+const teacherName=document.getElementById('teacherName');
+const board=document.getElementById('board');
+const classLevel=document.getElementById('classLevel');
+const subject=document.getElementById('subject');
+const language=document.getElementById('language');
+const approach=document.getElementById('approach');
+const otherClass=document.getElementById('otherClass');
+const otherSubject=document.getElementById('otherSubject');
+const profileSummary=document.getElementById('profileSummary');
+const savedArea=document.getElementById('savedArea');
+
+classLevel.addEventListener('change',function(){
+otherClass.style.display=this.value==='Other'?'block':'none';
+otherClass.required=this.value==='Other';
+});
+
+subject.addEventListener('change',function(){
+otherSubject.style.display=this.value==='Other'?'block':'none';
+otherSubject.required=this.value==='Other';
+});
+
 document.getElementById('teacherForm').addEventListener('submit',function(e){
 e.preventDefault();
+
+const finalClass=classLevel.value==='Other'
+?otherClass.value.trim():classLevel.value;
+
+const finalSubject=subject.value==='Other'
+?otherSubject.value.trim():subject.value;
+
+if(!finalClass || !finalSubject){
+alert('Please enter your class and subject.');
+return;
+}
+
 const data={
 name:teacherName.value,
 board:board.value,
-classLevel:classLevel.value,
-subject:subject.value,
+classLevel:finalClass,
+subject:finalSubject,
 language:language.value,
 approach:approach.value
 };
+
 localStorage.setItem('teacherProfile',JSON.stringify(data));
+
 profileSummary.innerHTML=
 '<b>Name:</b> '+escapeText(data.name)+'<br>'+
 '<b>Board:</b> '+escapeText(data.board)+'<br>'+
@@ -148,22 +215,17 @@ profileSummary.innerHTML=
 '<b>Subject:</b> '+escapeText(data.subject)+'<br>'+
 '<b>Language:</b> '+escapeText(data.language)+'<br>'+
 '<b>Approach:</b> '+escapeText(data.approach);
+
 hideSections();
 savedArea.style.display='block';
 });
+
 function escapeText(value){
 const div=document.createElement('div');
 div.textContent=value;
 return div.innerHTML;
 }
-const teacherName=document.getElementById('teacherName');
-const board=document.getElementById('board');
-const classLevel=document.getElementById('classLevel');
-const subject=document.getElementById('subject');
-const language=document.getElementById('language');
-const approach=document.getElementById('approach');
-const profileSummary=document.getElementById('profileSummary');
-const savedArea=document.getElementById('savedArea');
 </script>
+
 </body>
 </html>
