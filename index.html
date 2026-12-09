@@ -152,10 +152,24 @@ document.getElementById('profileArea').style.display='none';
 document.getElementById('savedArea').style.display='none';
 }
 
+
 function showProfile(){
 hideSections();
 document.getElementById('profileArea').style.display='block';
+
+const savedProfile = localStorage.getItem('teacherProfile');
+
+if(savedProfile){
+    const data = JSON.parse(savedProfile);
+    teacherName.value = data.name;
+    board.value = data.board;
+    classLevel.value = data.classLevel;
+    subject.value = data.subject;
+    language.value = data.language;
+    approach.value = data.approach;
 }
+}
+
 
 function goHome(){
 hideSections();
