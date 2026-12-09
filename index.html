@@ -49,8 +49,10 @@ footer{text-align:center;padding:22px;color:#778398;font-size:12px}
 <div class="panel">
 <h2>Teacher Profile</h2>
 <p>Tell Teacher's Studio about your teaching work.</p>
+  <p id="homeProfileSummary">No teacher profile saved yet.</p>  
 <button class="action" id="profileButton" onclick="showProfile()">Set up my profile</button>
 </div>
+ 
 </section>
 
 <section id="profileArea">
@@ -180,9 +182,15 @@ function goHome(){
 
     if(savedProfile){
         const data = JSON.parse(savedProfile);
+        
         document.getElementById('welcomeHeading').textContent =
             'Welcome, ' + data.name + '!';
-document.getElementById('profileButton').textContent = 'Edit my profile';
+        
+        document.getElementById('profileButton').textContent = 
+            'Edit my profile';
+        
+       document.getElementById('homeProfileSummary').textContent =
+    data.name + ' | ' + data.subject + ' | ' + data.board + ' | ' + data.classLevel; 
     }
 }
 
