@@ -49,13 +49,38 @@ footer{text-align:center;padding:22px;color:#778398;font-size:12px}
 <button class="card"><span class="symbol">🎮</span><strong>Learning Games</strong><small>Flashcards, crosswords and puzzles.</small></button>
 <button class="card"><span class="symbol">📝</span><strong>Quick Online Practice</strong><small>Share practice links with students.</small></button>
 <button class="card"><span class="symbol">📚</span><strong>Notes & Study Material</strong><small>Notes, summaries and worksheets.</small></button>
-<button class="card"><span class="symbol">📋</span><strong>Examination Preparation</strong><small>Question papers and marking schemes.</small></button>
+<button class="card" onclick="showExam()">
+<span class="symbol">📋</span>
+<strong>Examination Preparation</strong>
+<small>Question papers and marking schemes.</small>
+</button>
 <button class="card"><span class="symbol">🗂️</span><strong>My Teaching Library</strong><small>Your personal teaching resources.</small></button>
 </div>
+<section id="examArea" style="display:none">
+<div class="panel">
 
- 
+<h2>Examination Preparation</h2>
+<p>Let's prepare your question paper.</p>
+
+<h3>Examination details</h3>
+
+<label>Examination type</label>
+
+<select id="examType">
+<option value="">Select examination</option>
+<option>Monthly Test</option>
+<option>Quarterly Examination</option>
+<option>Half-Yearly Examination</option>
+<option>Annual Examination</option>
+<option>Practice Test</option>
+</select>
+
+<br><br>
+
+<button class="action" onclick="goHome()">Back to Home</button>
+
+</div>
 </section>
-
 <section id="profileArea">
 <div class="panel">
 <h2>Teacher Profile Setup</h2>
@@ -150,12 +175,16 @@ footer{text-align:center;padding:22px;color:#778398;font-size:12px}
 
 <script>
 function hideSections(){
-document.getElementById('home').style.display='none';
-document.getElementById('profileArea').style.display='none';
-document.getElementById('savedArea').style.display='none';
+    document.getElementById('home').style.display='none';
+    document.getElementById('profileArea').style.display='none';
+    document.getElementById('savedArea').style.display='none';
+    document.getElementById('examArea').style.display='none';
 }
 
-
+function showExam(){
+    hideSections();
+    document.getElementById('examArea').style.display='block';
+}
 function showProfile(){
 hideSections();
 document.getElementById('profileArea').style.display='block';
