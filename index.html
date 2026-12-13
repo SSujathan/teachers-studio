@@ -105,6 +105,11 @@ footer{text-align:center;padding:22px;color:#778398;font-size:12px}
 <option>Computer Science</option>
 <option>Other</option>
 </select>
+  <input
+id="otherExamSubject"
+placeholder="Enter subject name"
+style="display:none; margin-top:10px; padding:10px; width:90%;"
+>
 <button onclick="goHome()" style="display:block; margin-top:20px; padding:12px; background:#333; color:white;">
   
 Back to Home
@@ -321,6 +326,12 @@ div.textContent=value;
 return div.innerHTML;
 }
 goHome();
+  document.getElementById("examSubject").addEventListener("change", function() {
+
+document.getElementById("otherExamSubject").style.display =
+this.value === "Other" ? "block" : "none";
+
+});
 </script>
 
 </body>
