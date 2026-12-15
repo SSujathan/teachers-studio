@@ -335,6 +335,26 @@ document.getElementById("otherExamSubject").style.display =
 this.value === "Other" ? "block" : "none";
 
 });
+  function prepareExam(){
+
+const examType = document.getElementById('examType').value;
+
+const examClass = document.getElementById('examClass').value;
+
+const examSubject = document.getElementById('examSubject').value === 'Other'
+? document.getElementById('otherExamSubject').value.trim()
+: document.getElementById('examSubject').value;
+
+if(!examType || !examClass || !examSubject){
+alert('Please complete all examination details.');
+return;
+}
+
+alert('Examination: ' + examType +
+'\nClass: ' + examClass +
+'\nSubject: ' + examSubject);
+
+}
 </script>
 
 </body>
