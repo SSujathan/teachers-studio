@@ -391,7 +391,37 @@ if(!examType || !examClass || !examSubject || !maxMarks || !examDuration){
 alert('Please complete all examination details.');
 return;
 }
+let calculatedMarks = 0;
 
+for(let i = 1; i <= categoryCount; i++){
+
+const questionType = document.getElementById('questionType' + i);
+const questionCount = document.getElementById('questionCount' + i);
+const marksPerQuestion = document.getElementById('marksPerQuestion' + i);
+
+if(!questionType.value || !questionCount.value || !marksPerQuestion.value){
+alert('Please complete all fields in Question Category ' + i);
+return;
+}
+
+const count = Number(questionCount.value);
+const marks = Number(marksPerQuestion.value);
+
+if(count <= 0 || marks <= 0 || !Number.isFinite(count) || !Number.isFinite(marks)){
+alert('Please enter valid positive numbers in Question Category ' + i);
+return;
+}
+
+calculatedMarks += count * marks;
+
+}
+
+if(calculatedMarks !== Number(maxMarks)){
+alert('The total marks of your question categories is ' + calculatedMarks +
+', but Maximum Marks is ' + maxMarks +
+'. Please correct the distribution.');
+return;
+}
 alert('Examination: ' + examType +
 '\nClass: ' + examClass +
 '\nSubject: ' + examSubject +
