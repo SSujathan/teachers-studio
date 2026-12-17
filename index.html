@@ -391,6 +391,54 @@ alert('Examination: ' + examType +
 '\nDuration: ' + examDuration + ' minutes');
 
 }
+  let categoryCount = 1;
+  function addQuestionCategory(){
+
+if(categoryCount >= 10){
+alert('Maximum 10 question categories allowed.');
+return;
+}
+
+categoryCount++;
+
+const container = document.getElementById('questionCategories');
+
+const newCategory = document.createElement('div');
+
+newCategory.innerHTML = `
+<hr>
+<h4>Question Category ${categoryCount}</h4>
+
+<label>Question Type</label>
+<select id="questionType${categoryCount}">
+<option value="">Select question type</option>
+<option>Multiple Choice (MCQ)</option>
+<option>Very Short Answer</option>
+<option>Short Answer</option>
+<option>Long Answer</option>
+<option>Numerical</option>
+<option>Case-based</option>
+<option>Diagram-based</option>
+<option>Assertion-Reason</option>
+<option>Match the Following</option>
+</select>
+
+<br><br>
+
+<label>Number of Questions</label>
+<input type="number" id="questionCount${categoryCount}" min="1">
+
+<br><br>
+
+<label>Marks per Question</label>
+<input type="number" id="marksPerQuestion${categoryCount}" min="1">
+
+<br><br>
+`;
+
+container.appendChild(newCategory);
+
+}
 </script>
 
 </body>
