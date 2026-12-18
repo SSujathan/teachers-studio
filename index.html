@@ -485,6 +485,21 @@ newCategory.innerHTML = `
 <input type="number" id="marksPerQuestion${categoryCount}" min="1">
 
 <br><br>
+<label>Difficulty Level</label>
+<select id="difficulty${categoryCount}">
+<option value="">Select difficulty</option>
+<option>Easy</option>
+<option>Medium</option>
+<option>Difficult</option>
+</select>
+
+<br><br>
+
+<label>Chapter / Topic Coverage</label>
+<textarea id="chapterCoverage${categoryCount}" rows="3"
+placeholder="Enter chapters or topics, separated by commas"></textarea>
+
+<br><br>
 `;
 
 container.appendChild(newCategory);
