@@ -411,8 +411,10 @@ for(let i = 1; i <= categoryCount; i++){
 const questionType = document.getElementById('questionType' + i);
 const questionCount = document.getElementById('questionCount' + i);
 const marksPerQuestion = document.getElementById('marksPerQuestion' + i);
+const difficulty = document.getElementById('difficulty' + i);
+const chapterCoverage = document.getElementById('chapterCoverage' + i);
 
-if(!questionType.value || !questionCount.value || !marksPerQuestion.value){
+if(!questionType.value || !questionCount.value || !marksPerQuestion.value || !difficulty.value || !chapterCoverage.value.trim()){
 alert('Please complete all fields in Question Category ' + i);
 return;
 }
