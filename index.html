@@ -437,12 +437,36 @@ alert('The total marks of your question categories is ' + calculatedMarks +
 '. Please correct the distribution.');
 return;
 }
-alert('Examination: ' + examType +
-'\nClass: ' + examClass +
-'\nSubject: ' + examSubject +
-'\nMaximum Marks: ' + maxMarks +
-'\nDuration: ' + examDuration + ' minutes');
+let summary = 'EXAMINATION SUMMARY\n\n';
 
+summary += 'Examination: ' + examType + '\n';
+summary += 'Class: ' + examClass + '\n';
+summary += 'Subject: ' + examSubject + '\n';
+summary += 'Maximum Marks: ' + maxMarks + '\n';
+summary += 'Duration: ' + examDuration + ' minutes\n\n';
+
+for(let i = 1; i <= categoryCount; i++){
+
+summary += 'QUESTION CATEGORY ' + i + '\n';
+
+summary += 'Question Type: ' +
+document.getElementById('questionType' + i).value + '\n';
+
+summary += 'Number of Questions: ' +
+document.getElementById('questionCount' + i).value + '\n';
+
+summary += 'Marks per Question: ' +
+document.getElementById('marksPerQuestion' + i).value + '\n';
+
+summary += 'Difficulty: ' +
+document.getElementById('difficulty' + i).value + '\n';
+
+summary += 'Chapter / Topic Coverage: ' +
+document.getElementById('chapterCoverage' + i).value + '\n\n';
+
+}
+
+alert(summary);
 }
   let categoryCount = 1;
   function addQuestionCategory(){
