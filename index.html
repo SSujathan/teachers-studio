@@ -181,6 +181,15 @@ Edit Examination
 Approve Examination Structure
  </button>
  <p id="approvalStatus"></p>
+   <div id="questionGeneration" style="display:none; margin-top:25px; padding:15px; border:1px solid #ccc; border-radius:10px;">
+
+<h3>Question Generation</h3>
+
+<p>Your examination structure is approved.</p>
+
+<p>Question generation will take place here.</p>
+
+</div>
 </div> 
 <button onclick="goHome()" style="display:block; margin-top:20px; padding:12px; background:#333; color:white;">
   
@@ -559,6 +568,8 @@ document.getElementById('examReview').style.display = 'none';
 
 document.getElementById('approvalStatus').textContent =
 'Examination structure approved!';
+
+document.getElementById('questionGeneration').style.display = 'block';
 
 }
 </script>
