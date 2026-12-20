@@ -179,8 +179,8 @@ Edit Examination
 
 <button onclick="approveExam()" style="padding:12px; background:#1769aa; color:white;">
 Approve Examination Structure
-</button>
-
+ </button>
+ <p id="approvalStatus"></p>
 </div> 
 <button onclick="goHome()" style="display:block; margin-top:20px; padding:12px; background:#333; color:white;">
   
@@ -553,6 +553,12 @@ container.appendChild(newCategory);
   function editExam(){
 
 document.getElementById('examReview').style.display = 'none';
+
+}
+  function approveExam(){
+
+document.getElementById('approvalStatus').textContent =
+'Examination structure approved!';
 
 }
 </script>
