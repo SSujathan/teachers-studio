@@ -577,8 +577,13 @@ document.getElementById('questionGeneration').style.display = 'block';
 }
   function generateQuestions(){
 
+const maxMarks = document.getElementById('maxMarks').value;
+
+const subject = document.getElementById('examSubject').value;
+
 document.getElementById('generatedQuestions').textContent =
-'The AI question generation engine will be connected here.';
+'Preparing questions for ' + subject +
+' | Maximum Marks: ' + maxMarks;
 
 }
 </script>
