@@ -608,7 +608,12 @@ summary += 'Chapter Coverage: ' + coverage + '\n\n';
 
 }
 
-document.getElementById('generatedQuestions').textContent = summary;
+document.getElementById('generatedQuestions').innerHTML =
+'<p><b>Question 1:</b> Which of the following is a chemical element?</p>' +
+'<p>A. Water</p>' +
+'<p>B. Oxygen</p>' +
+'<p>C. Salt</p>' +
+'<p>D. Sugar</p>';
 
 }
 
