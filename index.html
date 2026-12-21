@@ -575,15 +575,41 @@ document.getElementById('approvalStatus').textContent =
 document.getElementById('questionGeneration').style.display = 'block';
 
 }
-  function generateQuestions(){
+  
+function generateQuestions(){
 
 const maxMarks = document.getElementById('maxMarks').value;
 
 const subject = document.getElementById('examSubject').value;
 
-document.getElementById('generatedQuestions').textContent =
-'Preparing questions for ' + subject +
-' | Maximum Marks: ' + maxMarks;
+let summary = 'Subject: ' + subject +
+'\nMaximum Marks: ' + maxMarks + '\n\n';
+
+for(let i = 1; i <= categoryCount; i++){
+
+const type = document.getElementById('questionType' + i).value;
+
+const count = document.getElementById('questionCount' + i).value;
+
+const marks = document.getElementById('marksPerQuestion' + i).value;
+
+const difficulty = document.getElementById('difficulty' + i).value;
+
+const coverage = document.getElementById('chapterCoverage' + i).value;
+
+summary += 'Category ' + i + '\n';
+summary += 'Question Type: ' + type + '\n';
+summary += 'Number of Questions: ' + count + '\n';
+summary += 'Marks per Question: ' + marks + '\n';
+summary += 'Difficulty: ' + difficulty + '\n';
+summary += 'Chapter Coverage: ' + coverage + '\n\n';
+
+}
+
+document.getElementById('generatedQuestions').textContent = summary;
+
+}
+
 
 }
 </script>
