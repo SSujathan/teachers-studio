@@ -631,6 +631,16 @@ document.getElementById('editQuestionArea').innerHTML =
 '<button onclick="saveQuestion(' + number + ')">Save Changes</button>';
 
 }
+  function saveQuestion(number){
+
+const updatedQuestion =
+document.getElementById('questionEditor').value;
+
+document.getElementById('generatedQuestions').innerHTML =
+'<h4>Updated Question ' + number + '</h4>' +
+'<pre>' + updatedQuestion + '</pre>';
+
+}
 
 </script>
 
