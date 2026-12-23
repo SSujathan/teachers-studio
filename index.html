@@ -624,7 +624,11 @@ document.getElementById('generatedQuestions').innerHTML =
 }
 function editQuestion(number){
 
-alert('Editing Question ' + number);
+document.getElementById('editQuestionArea').innerHTML =
+'<h4>Edit Question ' + number + '</h4>' +
+'<textarea id="questionEditor" rows="3" cols="50">Which of the following is a chemical element?</textarea>';
+
+}
 
 }
 </script>
